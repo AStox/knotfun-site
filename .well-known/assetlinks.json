@@ -1,0 +1,12 @@
+[
+  {
+    "relation": ["delegate_permission/common.handle_all_urls"],
+    "target": {
+      "namespace": "android_app",
+      "package_name": "com.StoxBox.KnotFun",
+      "sha256_cert_fingerprints": [
+        "4B:10:A3:CD:5E:62:38:C3:72:92:8D:EA:02:10:DA:07:8B:9F:99:7F:75:DB:3B:19:CD:10:71:84:8C:28:49:DB"
+      ]
+    }
+  }
+]

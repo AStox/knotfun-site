@@ -7,10 +7,13 @@ file for Knot Fun shared knots (`https://knotfun.duckdns.org/k/<code>`).
 
 - `k/index.html` — landing page for shared-knot links. Served for every
   `/k/<code>` path (see rewrite rule below). Shows the code, routes to the
-  App Store, and teaches the install-then-retap flow.
+  App Store (Google Play on Android), and teaches the install-then-retap flow.
+  `404.html` is an identical copy: GitHub Pages serves it for `/k/<code>`.
 - `.well-known/apple-app-site-association` — tells iOS which paths the app
   handles. **Replace `TEAM_ID`** with the Apple Developer team ID before
   deploying.
+- `.well-known/assetlinks.json`: tells Android the Play-signed app may open
+  these links. The fingerprint is the Play App Signing key's.
 
 ## Deploy requirements
 

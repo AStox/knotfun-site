@@ -40,7 +40,7 @@
   <div class="code" id="code">…</div>
   <a class="button" id="store" href="#">Get Knot Fun</a>
   <ol class="steps">
-    <li>Install Knot Fun from the App Store.</li>
+    <li>Install Knot Fun from <span id="store-name">the App Store</span>.</li>
     <li><strong>Come back and tap your friend's original link again</strong> —
         the knot will open straight in the game.</li>
     <li>Link not cooperating? Open it in Safari/Chrome (in-app browsers can
@@ -53,12 +53,15 @@
   var code = decodeURIComponent(location.pathname.split("/").filter(Boolean).pop() || "");
   if (code) document.getElementById("code").textContent = code;
 
-  // TODO: replace with the live App Store URL.
-  var STORE_URL = "https://apps.apple.com/app/id1156969087";
+  var android = /Android/i.test(navigator.userAgent);
+  var STORE_URL = android
+    ? "https://play.google.com/store/apps/details?id=com.StoxBox.KnotFun"
+    : "https://apps.apple.com/app/id1156969087";
   document.getElementById("store").href = STORE_URL;
+  if (android) document.getElementById("store-name").textContent = "Google Play";
 
   // Try the app first (harmless if not installed), then the store.
-  // On a device with the app, the universal link already opened the app
+  // On a device with the app, the link already opened the app
   // and this page never rendered — this fallback is for app-less visits.
   setTimeout(function () { window.location = STORE_URL; }, 2500);
 </script>
